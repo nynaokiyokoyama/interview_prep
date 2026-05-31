@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三井不動産 面接対策ダッシュボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2447;
+    --navy2:#13315c;
+    --accent:#c8102e;
+    --accent-soft:#fbeaec;
+    --ink:#1c2733;
+    --sub:#5a6b7b;
+    --line:#e3e8ee;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --gold:#b88a2e;
+    --ok:#1d7a52;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(11,36,71,.06),0 8px 24px rgba(11,36,71,.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    padding:26px clamp(16px,4vw,48px) 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;
+    background:radial-gradient(circle,rgba(200,16,46,.35),transparent 70%);
+  }
+  .brandrow{display:flex;align-items:center;gap:12px;position:relative;z-index:1;flex-wrap:wrap;}
+  .brand-mark{
+    width:38px;height:38px;border-radius:8px;background:#fff;color:var(--navy);
+    display:grid;place-items:center;font-weight:800;font-size:20px;letter-spacing:-1px;flex:none;
+  }
+  header.top h1{font-size:clamp(18px,2.6vw,26px);margin:0;font-weight:800;letter-spacing:.02em;}
+  header.top .sub{color:#aebfd6;font-size:13px;margin-top:4px;position:relative;z-index:1;}
+  .meta-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1;}
+  .meta-tags span{
+    font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    padding:3px 10px;border-radius:999px;color:#dce6f2;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    padding:10px clamp(12px,4vw,48px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:200px;}
+  .tab{
+    border:1px solid var(--line);background:#fff;color:var(--sub);
+    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600;
+    transition:.15s;white-space:nowrap;
+  }
+  .tab .n{
+    display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;
+    background:var(--line);color:var(--sub);border-radius:50%;font-size:11px;margin-right:6px;
+  }
+  .tab:hover{border-color:var(--navy);color:var(--navy);}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .tab.active .n{background:var(--accent);color:#fff;}
+
+  .right-ctl{display:flex;align-items:center;gap:14px;}
+  .switch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);cursor:pointer;user-select:none;font-weight:600;}
+  .switch input{display:none;}
+  .track{width:42px;height:23px;border-radius:999px;background:#cfd8e2;position:relative;transition:.2s;flex:none;}
+  .track::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .switch input:checked + .track{background:var(--accent);}
+  .switch input:checked + .track::after{transform:translateX(19px);}
+  .mini-btn{font-size:12px;border:1px solid var(--line);background:#fff;color:var(--sub);padding:6px 11px;border-radius:8px;cursor:pointer;font-weight:600;}
+  .mini-btn:hover{border-color:var(--navy);color:var(--navy);}
+
+  /* ---------- Layout ---------- */
+  main{max-width:1080px;margin:0 auto;padding:26px clamp(12px,4vw,40px) 80px;}
+  .section{display:none;animation:fade .25s ease;}
+  .section.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:6px 0 20px;padding-bottom:12px;border-bottom:2px solid var(--navy);}
+  .sec-head .big{font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--navy);}
+  .sec-head .cnt{font-size:12px;color:var(--sub);}
+
+  /* ---------- Q card ---------- */
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .qcard.open{border-color:#c3d0e0;}
+  .q-head{
+    display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;padding:18px 20px;font:inherit;color:inherit;
+  }
+  .q-badge{
+    flex:none;width:26px;height:26px;border-radius:7px;background:var(--accent-soft);color:var(--accent);
+    font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px;
+  }
+  .q-head h3{margin:0;font-size:clamp(15px,1.9vw,17px);font-weight:700;color:var(--navy);flex:1;line-height:1.55;}
+  .q-note{display:block;font-size:12px;color:var(--accent);font-weight:600;margin-top:4px;}
+  .chev{flex:none;color:var(--sub);transition:.2s;margin-top:3px;font-size:13px;}
+  .qcard.open .chev{transform:rotate(180deg);}
+
+  .q-body{display:none;padding:0 20px 20px;}
+  .qcard.open .q-body{display:block;}
+
+  .conclusion{
+    background:linear-gradient(0deg,#fff,#fafcff);
+    border:1px solid #dbe6f2;border-left:4px solid var(--accent);
+    border-radius:10px;padding:14px 16px;margin-bottom:16px;font-weight:700;color:var(--navy);font-size:15px;line-height:1.8;
+  }
+  .conclusion .lbl{display:inline-block;font-size:11px;color:#fff;background:var(--accent);padding:2px 9px;border-radius:6px;margin-right:10px;font-weight:700;vertical-align:middle;letter-spacing:.05em;}
+
+  /* hidden answer in memorize mode */
+  .reveal-btn{
+    display:none;width:100%;border:1px dashed #c3cfdd;background:#f7f9fc;color:var(--navy);
+    padding:12px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13.5px;
+  }
+  .reveal-btn:hover{background:#eef3f9;}
+  body.memo .qcard .q-body > .answer{display:none;}
+  body.memo .qcard.revealed .q-body > .answer{display:block;animation:fade .2s ease;}
+  body.memo .qcard .reveal-btn{display:block;}
+  body.memo .qcard.revealed .reveal-btn{display:none;}
+
+  /* ---------- content lists ---------- */
+  .detail{font-size:14.5px;}
+  .detail ul{margin:8px 0 8px;padding-left:20px;list-style:none;}
+  .detail > ul{padding-left:2px;}
+  .detail li{position:relative;padding-left:18px;margin:7px 0;}
+  .detail li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--navy2);}
+  .detail li li::before{background:#9bb0c6;width:5px;height:5px;top:12px;}
+  .detail li li li::before{background:#c2cedb;border-radius:1px;}
+  .detail strong{color:var(--navy);background:linear-gradient(transparent 62%,#ffe7b8 62%);font-weight:700;}
+  .detail .reason{font-weight:700;color:var(--navy);}
+  .detail .reason.u{border-bottom:2px solid var(--accent);padding-bottom:1px;}
+
+  .star{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:5px;padding:1px 8px;margin-right:8px;vertical-align:middle;letter-spacing:.05em;}
+  .star.S{background:#3a6ea5;}
+  .star.T{background:#7a52a0;}
+  .star.A{background:#b88a2e;}
+  .star.R{background:#1d7a52;}
+
+  .note-box{background:#f3f6fa;border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--sub);margin:10px 0;}
+  .note-box .qt{color:var(--ink);font-style:italic;}
+  .src{font-size:12px;color:var(--sub);}
+  .pill{display:inline-block;font-size:11px;font-weight:700;background:var(--navy);color:#fff;padding:2px 9px;border-radius:6px;margin-right:6px;}
+  .pill.b{background:#3a6ea5;}
+  .pill.c{background:var(--accent);}
+  .kpi{display:inline-block;background:var(--ok);color:#fff;font-weight:700;border-radius:6px;padding:1px 8px;font-size:13px;}
+
+  footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 16px 40px;}
+  .toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow);display:none;z-index:60;}
+  .toTop.show{display:block;}
+
+  @media(max-width:600px){
+    .right-ctl{width:100%;justify-content:space-between;}
+    .conclusion{font-size:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandrow">
+    <div class="brand-mark">三</div>
+    <div>
+      <h1>三井不動産 面接対策ダッシュボード</h1>
+      <div class="sub">DX本部 / デジタルマーケティング ポジション ｜ 想定質問 &amp; 回答ストック</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-sec="1"><span class="n">1</span>志望動機</button>
+    <button class="tab" data-sec="2"><span class="n">2</span>実績・行動特性（STAR）</button>
+    <button class="tab" data-sec="3"><span class="n">3</span>転職歴・理由</button>
+    <button class="tab" data-sec="4"><span class="n">4</span>自己分析</button>
+  </div>
+  <div class="right-ctl">
+    <button class="mini-btn" id="expandAll">すべて開く</button>
+    <label class="switch" title="答えを隠してQだけ表示。自分で言えるかチェック">
+      <input type="checkbox" id="memoToggle">
+      <span class="track"></span>暗記モード
+    </label>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="section active" id="sec-1">
+  <div class="sec-head"><span class="big">1. 志望動機</span><span class="cnt">6 questions</span></div>
+
+  <!-- Q1-1 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>なぜ不動産業界なのか？<span class="q-note">※業界未経験の場合、汎用的にならず原体験が求められる</span></h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>今後の社会変化と自分のライフステージの変化を照らし合わせた時に、不動産業界は「大きな付加価値の余白があり、かつ自分にとって身近な存在」という重なりを感じ、経験を活かして長期的にコミットしたいと考えたため。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="reason u">理由1. AI時代、目に見える／触れる／人が直接交流できるアセットとして、不動産はさらに代替の効かない価値・重要性を持つようになるという確信を持った</span>
+              <ul>
+                <li>コロナがあっても、AI時代でも、なんだかんだ出社回帰する流れがあるのは、リアルな人の交流の重要性が消えない（むしろますます重要になる）から。</li>
+                <li>自分の成果を出した取組を振り返っても、AIで品質高くデリバリーすること以上に、人と直接会う・交流することで信頼関係を増幅できたことが最も大きかった。</li>
+              </ul>
+            </li>
+            <li><span class="reason u">理由2. 自分に子どもができたことでキャリアの転換期を迎え、家を買ったことで不動産が身近になった</span>
+              <ul>
+                <li>子どもの誕生が、予想以上にキャリア観に影響を与えた。
+                  <ul>
+                    <li>これまで：専門性を磨き続け、どんな領域でも誰かに価値を届けられる人間（その過程で環境を変えることも必要と考えていた）</li>
+                    <li>これから：磨いた専門性を<strong>活かすべき領域を定め、長期でコミット</strong>する人間。1つの環境でブレない自分でいる方が、家族にとっても安心できる環境になると思った</li>
+                  </ul>
+                </li>
+                <li>家を買ったことで、不動産は投資対象や事業ドメインではなく、<strong>生活・コミュニティの土台</strong>として感じるように。
+                  <ul>
+                    <li>顧客が街・住まい・施設にどんな意味を見出すかを、一生活者として等身大で想像できることが、顧客の解像度を上げ、良い価値提供に直結するはず。</li>
+                    <li>デジマ組織の記事でもN=1のインタビューを大事にすると書いてあり、今の支援業務との共通点を感じた（<a href="https://webtan.impress.co.jp/e/2023/10/25/45793" target="_blank">webtan記事</a>）</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="reason u">理由3. ターゲット／アセットの広さ ⇔ 自分の知見・経験（BtoB/BtoC）との親和性</span>
+              <ul>
+                <li>不動産はアセットの提案先が幅広く、BtoB・BtoCどちらもありえる。マーケ組織を持つ多くの企業（メーカーやSaaS）はBtoB・BtoCどちらかであることが殆ど。</li>
+                <li>長期的にキャリアを考える上で、片方しか領域がない企業よりも、<strong>両方の事業領域を持つ業界</strong>に行く方が、より大きく／広く／長く貢献できる。長期で人事異動があっても対応できる、とも言える。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q1-2 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>なぜ他デベロッパーではなく、三井不動産？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>同業他社の中でも、三井不動産の全社戦略が自分のマーケティング観との重なりが多いことに加え、事業特性の観点からスキルの親和性も最も高いと考えた。またプライベートでの利用体験も重なり、グループの一員として顧客に高い付加価値を届けたい気持ちを強くした。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="reason u">理由1. 全社の経営方針 ⇔ 自分のマーケティング観 の親和性</span>
+              <ul>
+                <li><strong>「不動産デベロッパーではなく産業デベロッパー」</strong>：不動産を手段とし、その先の産業発展を見据える姿勢
+                  <ul>
+                    <li>業界の中でも唯一無二（トップだからこそ見据えられるゴール）</li>
+                    <li>自分もマーケを牽引する中で、製品や機能を売るのではなく、その先の「便益」は何か？を問い続けてきた。</li>
+                  </ul>
+                </li>
+                <li><strong>「市場からのデカップリング（市場に新たな需要・付加価値を作る）」</strong>姿勢
+                  <ul>
+                    <li>自分も「マーケティング＝市場・需要の創造」だと思っている。</li>
+                    <li>SaaS事業のマーケ責任者として「どうやったら自分たちの製品が求められる市場・需要を作り出せるか？」をやってきた。</li>
+                  </ul>
+                </li>
+                <li><span class="src">※統合報告書 P6「ありたい姿」／ P13「事業戦略：市場からのデカップリング」を参照</span></li>
+              </ul>
+            </li>
+            <li><span class="reason u">理由2. アセットクラスが多様なだけでなく、BtoC ⇔ BtoB が均衡して同じ重要度である</span>
+              <ul>
+                <li>不動産全体ではBtoB/BtoC両方広がるが、各社で得意な色が分かれる。
+                  <ul>
+                    <li>その中でも三井不動産はBtoB/BtoCの均衡が取れている（半々）</li>
+                    <li>三菱地所・住友不動産はBtoBの賃貸が強め</li>
+                    <li>アセットの多様性に加え、数字的にも最もバランスが取れているのが三井不動産</li>
+                  </ul>
+                </li>
+                <li>BtoB：オフィス・データセンター・物流拠点 ／ BtoC：商業施設・スポーツエンタメ・ホテルリゾート</li>
+                <li><strong>「＆マーケティング」に「BtoCも、BtoBも」という意味が込められているなら、自分のキャリアとの親和性も高い</strong>と考えた。</li>
+                <li><span class="src">※C/B比率比較：三井不＝約50:50（5社で唯一バランス）／三菱地所 約15:85／住友不 約20:80／東急不HD 約35:65／野村不HD 約55:45</span></li>
+              </ul>
+            </li>
+            <li><span class="reason u">理由3. 個人的な三井不動産のサービス利用体験</span>
+              <ul>
+                <li>ハレクラニの話：部屋番号が妻と同じ誕生日 →「パーソナライズの滞在体験」とはこういうことかと心動かされた。受け手の感動を活かし、今度は作り手に回りたい。</li>
+                <li>旧カレコ（現 三井のカーシェア）の利用体験：社会人になってヘビーユース。行動範囲を大きく広げてもらえた。
+                  <ul>
+                    <li>ほぼ毎週末乗った。金曜夜に高輪のテニスコート、仕事終わりにみなとみらいへ一人で、呑んだ先輩を家に送り届けたり（自分は飲まないので）</li>
+                    <li>事業開発の視点でも、大企業ならではのアセットを活かした事業の垂直立ち上げの例として理想的に感じた。</li>
+                  </ul>
+                </li>
+                <li>その他の親和性：カルチャーフィット（長期経営方針の<a href="https://www.youtube.com/watch?v=-eXZ7e4j-Iw" target="_blank">動画</a>を見て）
+                  <ul>
+                    <li>冒頭に社長個人の思いやロゴ変更の意図への言及があり、一方的なプレゼンでなく（多少リスクをとっても）個人のリアルな想いを出す／人の心に残ることを意識しているように感じた。良い意味で超大手上場企業の社長感がしなかった。</li>
+                    <li>自分もプレゼンや研修では、通り一遍でなくリスクを少しとってでも盛り上げる・ネタを挟む等をやっている。そういう姿勢が受け入れられるカルチャーかも、と感じた。</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q1-3 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>なぜその中でもDX本部・デジタルマーケポジションか？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="detail">
+          <ul>
+            <li>統合報告書の中でもDXはかなり注力されている（<span class="src">※統合報告書 P35「戦略を支えるインフラ：人材」参照</span>）</li>
+            <li>組織立ち上げの経緯を見ても、今自分が支援している顧客の成功事例とも重なる（<a href="https://webtan.impress.co.jp/e/2023/10/25/45793" target="_blank">webtan記事</a>）</li>
+            <li><strong>「まず成果から逃げない」「事業部の皿洗いからやる」</strong>という姿勢</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q1-4 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>なぜ今転職しようと考えたか？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>AIの影響とライフステージの変化の2つによって、「価値の根幹や土台が揺らがない事業会社に腰を据え、長期的にコミットしたい」と思うようになったため。</div>
+        <div class="detail">
+          <ul>
+            <li><strong>AIの影響</strong>：これまではとにかく「専門性」を磨きながら貢献することを重視していた
+              <ul>
+                <li>その専門性がAIに代替される危機感を、デリバリー中に感じることも増えた</li>
+                <li>そうすると、専門性を1つの武器として、それを周りとの信頼関係に繋げていくことが重要</li>
+                <li>コンサルでも信頼関係は構築できる（実際してきた）が、プロジェクトにはどうしても終わりが来る構造</li>
+                <li>であれば、事業会社で、長く信頼関係を構築することで活躍できる企業で働きたいと強く思うようになった</li>
+              </ul>
+            </li>
+            <li>かつ、<strong>今後の社会変化の中でも揺らぎづらい事業体</strong>に行きたいと思った
+              <ul>
+                <li>時代の変化自体は仕方ないが、それで価値が吹っ飛ぶほどだと0リセットになる。これまでのキャリアは全てITに立脚していたので変化が凄まじかった。</li>
+                <li>変化対応は苦手ではないが、自分の努力ではどうにもならない潮流の前に事業クローズを余儀なくされた経験も多い。</li>
+                <li>→ 時代が変わろうと、<strong>顧客価値に繋がる土台（アセット）が強固な会社</strong>に行きたい。不動産は特に「人と人がリアルで会う」という本質的な土台がある事業。</li>
+              </ul>
+            </li>
+            <li><strong>ライフステージの変化</strong>（志望理由でも記載の通り）
+              <ul>
+                <li>子どもの誕生が予想以上にキャリア観に影響を与えた。これまで：専門性を磨き続けどんな領域でも価値を届ける人間 → これから：磨いた専門性を活かす領域を定め長期でコミットする人間。1つの環境でブレない自分でいる方が家族も安心できる。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q1-5 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>三井不動産で何を成し遂げたいか？（入社後のキャリアプラン）</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>3段階で考えている。①信頼構築のフェーズ → ②バリューチェーンの後工程（営業やCS）に染み出すフェーズ → ③前工程（＝事業企画）への関与を強めるフェーズ。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="reason u">1. 信頼構築のフェーズ</span>　まずはデジマ組織内＋事業部との間で信頼関係を構築（最低3年くらい）
+              <ul>
+                <li>専門性を社内の信頼関係に引き換えていくイメージ</li>
+                <li>BtoC/BtoB双方の強みを活かし、事業領域を問わず貢献したい</li>
+              </ul>
+            </li>
+            <li><span class="reason u">2. バリューチェーンの後工程（営業やCS）に染み出すフェーズ</span>　＝事業運営の中で、デジマを中心としつつそこに留まらない「染み出す」支援
+              <ul>
+                <li>顧客理解を核として、事業成長のために必要な活動を提言・実行する</li>
+                <li>BtoB領域であれば、営業資料を作ったり営業に同行したり。そもそもの事業戦略自体のアップデートを導いたり。</li>
+              </ul>
+            </li>
+            <li><span class="reason u">3. 前工程（＝事業企画）への関与を強めるフェーズ</span>
+              <ul>
+                <li>過去のキャリアはベンチャー・スタートアップが多かったので、それを活かし、将来的には事業立ち上げフェーズでの関与も長期的にはしてみたい。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q1-6 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>好きな三井不動産の施設は？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="detail">
+          <ul>
+            <li><strong>商業施設</strong>
+              <ul>
+                <li>LaLaテラス南千住：よく角上魚類に行っていた</li>
+                <li>木更津アウトレット：Carecoでカーシェアしてゴルフに行った帰りによく寄っていた</li>
+              </ul>
+            </li>
+            <li><strong>ホテル・リゾート</strong>
+              <ul><li>ハレクラニ沖縄：前述の家族での宿泊体験</li></ul>
+            </li>
+            <li><strong>エンタメ施設</strong>
+              <ul>
+                <li>東京ドーム・ラクーア：野球好きなのでよく行く</li>
+                <li>HUBHUB（下北沢）：家から近いサウナとしてよく行く</li>
+              </ul>
+            </li>
+            <li><strong>住まいと暮らし</strong>
+              <ul><li>三井のカーシェアーズ（旧カレコ）</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="section" id="sec-2">
+  <div class="sec-head"><span class="big">2. 過去の実績・行動特性</span><span class="cnt">「STAR」で語る質問 ｜ 5 questions</span></div>
+
+  <!-- Q2-1 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>これまでの仕事で最も印象に残っていること（最大の成果）は？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>Unipos（BtoB向けSaaS事業）のマーケティング総責任者として、新たな市場・需要の創造に貢献できたこと。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="star S">S 状況</span>
+              <ul>
+                <li>Unipos：従業員のエンゲージメント向上ソリューション。サンクスカードをオンラインで送り合い、全社で望ましい行動を可視化・後押し → 企業理念の浸透や文化の強化。</li>
+                <li>SaaS企業として年30〜50%成長はマストだが、ターゲット変化に伴い求められるスピードで成長できていないことが課題。
+                  <ul>
+                    <li>当初はメルカリの導入を契機にスタートアップ企業での導入が進んだ。</li>
+                    <li>ただ単価が上がらず大手企業へターゲット拡張を余儀なくされたが、中々受注が取れない状況。</li>
+                  </ul>
+                </li>
+                <li>具体的な壁
+                  <ul>
+                    <li>壁1：従業員エンゲージメント向上は重要だが、絶対に取り組むべき課題（バーニングニーズ）ではなかった（※現状は人的資本経営で多少風向きは変化）</li>
+                    <li>壁2：仮に重要課題でも、その手段としてサンクスカードが良いのか？にも様々な考えがある</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="star T">T 課題・目標</span>
+              <ul>
+                <li>顧客側の前提や現状認識を大きく変え、「そもそも製品が求められる環境」を作ることにフォーカスする方針を立てた</li>
+                <li>が、<strong>顧客の現状認識を変えるほどの情報を、どのように作り、伝えればよいのか？</strong>が課題</li>
+              </ul>
+            </li>
+            <li><span class="star A">A 行動</span>
+              <ul>
+                <li><strong>顧客の論理・感情の両面に訴えかけ</strong>、「従業員同士が互いの価値や存在意義を認め合うこと」が事業にも好影響を与えると伝えた</li>
+                <li>論理への訴えかけ：自主調査の結果を主要メディアへ持ちかけ、PR展開
+                  <ul>
+                    <li>自主調査（自社だけが言うとポジショントークになる）：「“挑戦力”を生み出すのは『職場で認められている実感』!?」／「感謝を言われる頻度が高い人は従業員エンゲージメントも高い」</li>
+                    <li>記事化：日経「『心の資本』を増強せよ 会社の生産性、カギは幸福感」／日経デジタル「イノベーションのカギは『承認欲求』」</li>
+                  </ul>
+                </li>
+                <li>感情への訴えかけ：「感謝の言葉で組織が強くなる瞬間」を捉えたドキュメンタリーCMを勤労感謝の日に向け公開（<a href="https://www.facebook.com/watch/?v=1325509940906476" target="_blank">実際の動画</a>）</li>
+              </ul>
+            </li>
+            <li><span class="star R">R 結果</span>
+              <ul>
+                <li>日経を見た上場企業の人事役員から直接問い合わせを獲得。動画広告でキーワード検索が倍程度に増加するなどの直接効果。</li>
+                <li>カンファレンス実施なども組み合わせ、<span class="kpi">前年比 +38% の売上成長</span>を実現</li>
+                <li>ただ、逆に言えばそこまでやっても+38%に留まった点で「バーニングニーズではない領域で戦うことの難しさ」も痛感した。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q2-2 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>その課題になぜ着目し、なぜその打ち手を選んだのか？<span class="q-note">※論理的なプロセスを深掘りされます</span></h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="detail">
+          <ul>
+            <li>失注した顧客の共通点を全て洗い出すと、「Uniposではない他製品を選ぶ」ではなく<strong>「何もしない」を選択</strong>していた → どこかの競合に負けていたわけではない</li>
+            <li>ということは、<strong>そもそもの買う理由を作れていなかったことが最大の課題</strong>
+              <ul>
+                <li>「そもそも、なぜお金を投じてでもUniposを導入すべきなのか？」に真正面から向き合う</li>
+                <li>それまでは「買うべき理由」ではなく「買っても良い理由」ばかり伝えていた（企業文化が強化できます／導入サポートが充実／先着◯社は割引、など）</li>
+              </ul>
+            </li>
+            <li>ただし「買う理由」を作るのは簡単ではない。そのため多方面の力を使った。
+              <ul>
+                <li><strong>自社だけでなく、第3者のメディア（日経）や有識者から伝える</strong>（自社調査をメディアから／カンファレンスで有識者・ソートリーダーから）</li>
+                <li><strong>論理だけでなく、感情の面からも伝える</strong>（BtoBサービスだが、いわゆる「エモい」CMを流した）</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q2-3 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>仕事で大きな壁にぶつかった際、どう乗り越えたか？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>現職での大手企業開拓のエピソード：組織の動きで止まる時ほど、個人としての繋がり・信頼関係をまず作る。顧客以上に顧客を知るレベルで詳しくなり、個人単位の活動を線で繋げた結果、わずか2年で4本部8部署にわたり案件を開拓し、自社の最大顧客へと成長させた。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="star S">S 状況</span>　現職での大手開拓ミッションが与えられた時
+              <ul>
+                <li>まずマーケ研修を実施し、施策実行のアドバイスを行う伴走支援（少額）からスタート</li>
+                <li>顧客アカウントやマーケ予算が大きく、グループ会社の支援事例も持っていたことから開拓ミッションが課せられた</li>
+                <li>ただ、先方のデジタルマーケ部署（全社横断の支援組織）は事業部から「予算を持つだけの部署」と見られがちで、参加メンバーの多くも乗り気とは言えない状態だった
+                  <ul><li>研修後の支援も、問い合わせをして下さった方が無理やり繋げる形で組織を説得</li><li>個人としては、当時他案件で発注キャンセルが発生する事情もあり、この案件を大きくしなければという切迫感があった</li></ul>
+                </li>
+                <li>会議でも議論の抽象度が噛み合わず、このままでは小さな支援で終わり「あのコンサル微妙だね」と関係が切れる可能性があった</li>
+              </ul>
+            </li>
+            <li><span class="star T">T 課題・目標</span>
+              <ul>
+                <li>単発の施策助言でなく、<strong>「相手が本当に動き、成果が出て、信頼で取引が広がる」状態を作る</strong>必要があった</li>
+                <li>ただし大企業ゆえに、正論の戦略をぶつけても組織事情（＝経路依存性）で実行されない</li>
+                <li>定例会議は人数も多く発言が出づらいため、遠回りだが<strong>「顧客が本当に抱えている事情や課題はどこにあるか？」に徹底集中</strong>した</li>
+              </ul>
+            </li>
+            <li><span class="star A">A 行動</span>
+              <ul>
+                <li><strong>1. 会議で出てこない情報を、オフライン（1on1・会食・サウナ）で取りにいった。</strong>各人のミッション・部署間の力学・個人の悩みや関心（趣味まで）を全てメモし、社内でも共有した。</li>
+                <li><strong>2. その理解をもとに「本来はこうすべきだが、御社の事情ならまずこう」と実行可能性まで織り込んだ提案に変えた。</strong>意思決定は「相手にしか分からない基準や事情」を軸に相手自身に選んでもらう設計にし、自分ごと化＝実行を引き出した。</li>
+                <li><strong>3. 組織の結節点にいて改革意欲のあるキーパーソンと、現場でやる気のある実行者を見つけて味方にし、彼らが成果を出すことを最優先で支援した。</strong></li>
+              </ul>
+            </li>
+            <li><span class="star R">R 結果</span>
+              <ul>
+                <li>支援商材の受注数：<span class="kpi">いきなり前年比3倍</span>の受注に</li>
+                <li>それ以上に大きかったのは<strong>関係性の変化</strong>
+                  <ul>
+                    <li>事業部からデジマ部署が「信頼できる相談先」と見られるように</li>
+                    <li>上長の相談→プロジェクト化→支援範囲の拡大という好循環が回り、別の本部にまで評判が波及</li>
+                    <li><strong>取引開始2年で4本部8部署に広がり、自社で売上No.1クライアントに</strong></li>
+                  </ul>
+                </li>
+                <li>学び：組織が止まっている時ほど、まず個人対個人の信頼を作り、「相手が見ている世界」から課題を捉え直す。これは若手時代（広告代理店で組織間が膠着した局面）に掴んだ原則で、現職でより大きな規模で再現できた。三井不動産でも「顧客理解で事業部と顧客の距離を埋める」動きとして継続して貢献したい。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q2-4 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>これまでの経験が、三井不動産でどう活きると考えているか？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>事業部はどうしても顧客との距離が遠くなりがち。そのギャップを「顧客理解」で埋められることが最大の貢献ポイント。</div>
+        <div class="detail">
+          <ul>
+            <li>三井不動産（特にDX本部）の想定課題：事業部が各領域で事業を伸ばす／創る上で、どうしても顧客との距離は遠くなるはず</li>
+            <li><strong>自分が顧客理解のギャップを埋められるのが最大の貢献ポイント</strong>と考えた
+              <ul>
+                <li>事業部：不動産やアセットの専門スキルを持つ一方、構造として顧客側との距離が遠くなりやすい（個人の能力でなく構造の話）</li>
+                <li>↑↓</li>
+                <li>デジマ部署：デジタルはあくまで手段で、本質を見れば<strong>顧客に1番近い距離にいるチーム</strong>。だからこそ顧客の声を1次情報として事業部に届けつつ、発言の裏の意図まで読み取った上でどんな価値・事業を作るべきか提言する役目のはず。</li>
+              </ul>
+            </li>
+            <li><strong>顧客を理解した上で、デジタル活用に留まらず、事業戦略に対して必要な提言をする</strong>
+              <ul><li>顧客が言うことをそのまま伝えるのではなく、出てこない本音を探り、発言の裏の意図まで読み解いた上で戦略に活かすことが重要</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q2-5 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>チームや複数の関係者を巻き込んで成果を出したエピソードは？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>SaaS向けのコンサルティング事業を新たに立ち上げた時のエピソード：社内外にまたがる5種類のステークホルダーを広く巻き込み、社内外のアセットを活用する新規事業を立ち上げ、自社に競争優位をもたらした。</div>
+        <div class="detail">
+          <ul>
+            <li><span class="star S">S 状況</span>
+              <ul>
+                <li>広告代理業とSaaS事業（Unipos）は別組織で、ノウハウが共有される環境ではなかった</li>
+                <li>主力の広告代理業の競争優位が落ち込む中、会社は「単なる代理業ではない事業機会」を模索（自分の出向も、競争優位を取り戻す取組の1つとして自ら提案し進めていた）</li>
+                <li>自発的に社内研修を始めたことを契機に「Uniposのマーケも見てほしい」と依頼が広がり、「この方法論を広告代理業側でも活かして事業を立ち上げられるのでは」という構想に発展</li>
+              </ul>
+            </li>
+            <li><span class="star T">T 課題・目標</span>　事業化にあたり特に重要だった2点
+              <ul>
+                <li><strong>1. 社内アセットの活用：外販する上で、社内でメソッドが実証された状態を創ること</strong>
+                  <ul>
+                    <li>＝Unipos事業の現場メンバーと一緒に目先の成果を出しつつ、外販事業のためにメソッドとして形作る</li>
+                    <li>実行メンバー側に型がないと実証にならないため、どう共通言語を作り浸透させるかが肝</li>
+                    <li>「クライアントゼロ」という概念すら一般的でなかった当時、社内資産を外販に使う筋は理解を得づらかった</li>
+                    <li>※足りない部分も多く、デリバリー中に顧客へ「既にメソッドがあるので来週まで待って下さい」と言う間にメソッドを創る自転車操業も</li>
+                  </ul>
+                </li>
+                <li><strong>2. 社外の権威からの承認：自社サービスの信頼性を担保するため、社外有識者から公式に認められる状態を創ること</strong>
+                  <ul>
+                    <li>パーセプションフローモデル考案者の音部大輔氏に商用利用を認めてもらうこと</li>
+                    <li>収益面だけでは動かせず、「君なら任せられる」と認められない限り前に進めなかった</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="star A">A 行動</span>　経営陣・Unipos事業のメンバー・広告代理業のメンバー・出向先の企業・音部氏など、5種類のステークホルダーを巻き込んだ
+              <ul>
+                <li>実践を通じた信頼を獲得（音部氏・出向先の企業）
+                  <ul>
+                    <li>出向先のFICC時代、案件で炎上しながらもパーセプションフロー・モデルを実践で習得し、音部氏やFICC経営陣から実力を認められた</li>
+                    <li>音部氏：案件獲得時のマージンをキックバックする座組も作り、収益面でWin-Winを構築</li>
+                    <li>FICC：サービス重複で競合視される可能性があったが、ターゲットがBtoC/BtoBで違うことを説明し承認を得る</li>
+                  </ul>
+                </li>
+                <li>共通言語化で社内の求心力を作る
+                  <ul>
+                    <li>出向で得たマーケの方法論を<strong>400ページ超の研修</strong>で社内に共通言語としてインストール（<a href="https://note.com/naokiyokoyama/n/n6dbdd601f946" target="_blank">note</a>）</li>
+                    <li>「音部さんやFICC代表に認められた横山が体系立てて教えてくれる」状態が、Unipos事業だけでなく経営陣や既存事業メンバーの意欲にも繋がった</li>
+                  </ul>
+                </li>
+                <li>社外への発信：カンファレンス登壇、専門メディアへの寄稿で案件獲得（<a href="https://markezine.jp/article/corner/801" target="_blank">MarkeZine連載</a> → 読者ランキング（デイリー）1位を獲得）</li>
+              </ul>
+            </li>
+            <li><span class="star R">R 結果</span>
+              <ul>
+                <li>音部氏から公式のエンドースメントを受けサービスをリリース（<a href="https://prtimes.jp/main/html/rd/p/000000043.000012781.html" target="_blank">PR TIMES</a>）</li>
+                <li class="note-box"><span class="qt">「Fringe cooのSaaS-Growth局のメンバーは、関連する諸概念の理解に加え、実践を通して手法を習得しています。本チームとの協働は、マーケティング活動の統合を高め、効果と効率に改善をもたらすきっかけになりそうです。」（株式会社クー・マーケティング・カンパニー 音部大輔）</span></li>
+                <li>経営陣からも顧客紹介を依頼し、自らの案件獲得も含めて顧客獲得 → <span class="kpi">初年度から新規顧客を8社獲得</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="section" id="sec-3">
+  <div class="sec-head"><span class="big">3. 過去の転職歴・転職理由</span><span class="cnt">1 question</span></div>
+
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>転職したいと思うときの共通しているきっかけ・背景は？</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>常に「このままではいけない」という思いがあり、「危機感」が閾値を越えた際に動く点で共通している。</div>
+        <div class="detail">
+          <ul>
+            <li>自分の中で常に「このままではいけない」という思いがある（個人としても、会社としても）
+              <ul>
+                <li>IT畑のためか環境変化が激しく、常に「現状維持＝後退」という強迫観念めいた前提</li>
+                <li>過去勤めた会社の内2社が「祖業を完全にクローズ」した経験もある
+                  <ul>
+                    <li>1社目：Fringe81（広告事業の会社）が広告事業（祖業）から完全撤退。収益主力だったが全て捨て、SaaS事業特化へ</li>
+                    <li>2社目：製造業のマッチングプラットフォーム（祖業）から完全撤退。現在はSaaS事業特化へ</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>転職理由も「危機感」が閾値を越えた際に行う点で共通
+              <ul>
+                <li><strong>1社目の退職理由</strong>
+                  <ul>
+                    <li>個人としての事情：新卒で入った会社である程度信頼関係が作れた状態。そこに甘えている部分もあり、どんな環境でも通用できる人間になりたい</li>
+                    <li>会社としての事情：新規事業を立ち上げたが、会社として広告代理業から完全撤退する意思決定（15.6億円の広告事業を閉じた）（<a href="https://www.itmedia.co.jp/business/articles/2109/07/news040.html" target="_blank">ITmedia</a>）</li>
+                  </ul>
+                </li>
+                <li><strong>現職の退職理由</strong>
+                  <ul>
+                    <li>AIによる危機感：コンサルや専門性という軸ではなく、事業会社へ</li>
+                    <li>経営方針との若干の乖離：個人的にはコンサルの中でこそ意味あるメソッドが作れるという前提。ただ経営はコンサルティングの優先度を下げ、よりストックできるビジネスへ舵を切る方向</li>
+                  </ul>
+                </li>
+                <li><strong>※2社目はちょっと違う事情</strong>
+                  <ul>
+                    <li>元々マーケで入ったが、入社1週間で人事に配属転換されるなど想定との差分が大きすぎた</li>
+                    <li>カルチャーのミスマッチも大きかった（数十%でなく10倍成長のために必要なことをやる／そう言いながら目先の数字がとにかく重要／人を蹴落としてでも自分の手柄にすることも生き残るには必要だった／とにかく多忙だった）</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="section" id="sec-4">
+  <div class="sec-head"><span class="big">4. 自己分析系</span><span class="cnt">3 questions</span></div>
+
+  <!-- Q4-1 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>強み</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="detail">
+          <ul>
+            <li><span class="pill">マインドセット面</span>
+              <ul>
+                <li><span class="reason u">1. 責任感（プロとして妥協しない／考えることから逃げない姿勢）</span>
+                  <ul>
+                    <li>新卒で入った会社のクレド「脳みその汗が枯れるまで考え抜く」が核</li>
+                    <li>アウトプットで期待値を上回ることで信頼を獲得し、取引を広げてきた</li>
+                    <li>他人から見たら「もういいじゃん」と思う内容でも、自分が納得行かないなら考え抜きたいタイプ</li>
+                  </ul>
+                </li>
+                <li><span class="reason u">2. 今の自分にできないことにトライする</span>（三井不のフロンティアスピリットとも関連）
+                  <ul>
+                    <li>1社目（Web広告代理店）から他社出向し、広告運用からマーケティングへ舵を切ったのも、自ら経営陣に打診したことがきっかけ。全社戦略上、広告運用に留まっては先がなく新たな強みを取り入れる必要性を訴えた</li>
+                  </ul>
+                </li>
+                <li><span class="reason u">3. 変化を追う ⇔ 本質を捉える のバランス</span>
+                  <ul>
+                    <li>デジタル人材にありがちなのは技術に偏りすぎて本質を見失うケース。技術の変化は片目で捉えつつ、もう片目で本質を抑えることが重要</li>
+                    <li>マーケで言えば、デジタル技術・AIは理解しつつ、結局顧客はどう動くのか？という理解もおざなりにしない（むしろ起点は後者であるべき）。いくら良い調理器具が生まれても料理の本質が変わらないのと一緒</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><span class="pill b">スキル面</span>
+              <ul>
+                <li><span class="reason u">1. 顧客理解のスキル</span>
+                  <ul>
+                    <li>顧客の声を直接収集しながら、どう理解し自社の価値提供に繋げるかに向き合い続けてきた</li>
+                    <li>BtoC・BtoBで声の集め方は多少違うが重要性は共通：BtoCは購買に至ったカスタマージャーニーを1000本近く見て戦略設計に。BtoBは案件ごとに5〜10件のインタビューはマスト。定量調査もかけ合わせ、全体感と詳細を行き来する</li>
+                    <li>三井不動産の＆マーケティング組織の考えとも共通（<a href="https://webtan.impress.co.jp/e/2023/10/25/45793" target="_blank">webtan記事</a>）</li>
+                    <li class="note-box"><span class="qt">私はN＝1のユーザーインタビューを大切にしています。プレミアム会員の方を招いてインタビューをし、お客様の解像度を高めています。…4本部が連携しているので同じペルソナを共有できることもメリットだと感じています。「こういうお客様だからこういう施策が必要」という共通認識ができます。（＆Marketing 記事より）</span></li>
+                    <li>顧客理解の最重要ポイント：<strong>社会的な役割による文脈</strong>＝「顧客は、与えられている社会的な役割をどのような形で果たしたいと思っているか？」
+                      <ul>
+                        <li>例：愛情あふれる親でありたい／妻に負担を掛けない夫でありたい／部下を思いやれる上司になりたい／社会に良い影響をもたらすマーケターでありたい</li>
+                        <li>「大層な」と思われるかもしれないが、洗剤1つ買うにせよ、その人がどんな理想の親／主婦（主夫）でありたいかで選択基準が異なる。実際に洗剤の案件をやってもそうだった</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li><span class="reason u">2. BtoC/BtoBの2領域における実務経験</span>（前述の通り）</li>
+                <li><span class="reason u">3. 形式知化・組織の力として活用できるようにすること</span>
+                  <ul>
+                    <li>マーケは顧客の認識や知覚といった目に見えない概念を扱うことが重要。色んな考え方があること自体は良いが、前提が違いすぎると議論自体が成り立たないケースも多い</li>
+                    <li>先人に習った思考体系を自分だけに閉じず、組織が共通で扱える状態にすることに苦心した</li>
+                    <li>事例：1社目でマーケの全社共通言語を研修で確立（400ページ超の資料を段階的にインストール、<a href="https://note.com/naokiyokoyama/n/n6dbdd601f946" target="_blank">note</a>）／現職でも新規事業立ち上げ時の手法論に関する共通言語を確立（全体で900ページ超、<a href="https://sairu.co.jp/case/93473/" target="_blank">事例</a>）</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q4-2 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>弱み</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="detail">
+          <ul>
+            <li><strong>質を求めすぎるあまり、アウトプットに時間がかかってしまうことがある</strong>
+              <ul>
+                <li>自分に高い基準を課すタイプのため、思考を巡らせすぎて時間が掛かる</li>
+                <li>2社目のスタートアップ代表（元マッキンゼー）から「アウトプットの出し方が大企業っぽい。今の10%の時間で40〜50点のアウトプットを出すように」とFBをもらったことも</li>
+                <li>加えて、色んなステークホルダーの立場を推し量りすぎる余り時間がかかる</li>
+              </ul>
+            </li>
+            <li><strong>他人への競争意識は強くない</strong>
+              <ul>
+                <li>趣味（トレーニングやゴルフ）や過去の受験でも、誰かに勝とうとしてやるより、自分が楽しく没頭する中で自然と能力が高められただけ</li>
+                <li>「No.1になりたい」意識はあまりなく、「今目の前にいる顧客や事業に向き合いたい」という意思の方が強い</li>
+                <li>絶対にNo.1にならなければ！というシーンではあまり力が発揮できないかもしれない</li>
+              </ul>
+            </li>
+            <li><strong>デジタル各ツールの概要・基礎は理解しているが、細部の理解まで及んでいない部分も</strong>
+              <ul>
+                <li>Salesforce SFA/MA、HubSpotなどの概要・利用方法は理解し、管理画面の設計や日々の運用含め一通りの経験はある</li>
+                <li>が、細かい仕様まで理解しているわけではなく、その時々で必要な機能を最低限で使いこなしていた側面に近い</li>
+                <li>全てを網羅的に理解しようとすると時間がかかりすぎ他業務に影響が出るため、今後も必要な時に必要な内容をキャッチアップするつもり</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Q4-3 -->
+  <article class="qcard">
+    <button class="q-head"><span class="q-badge">Q</span><h3>仕事で大事にしていること</h3><span class="chev">▼</span></button>
+    <div class="q-body">
+      <button class="reveal-btn">答えを表示する</button>
+      <div class="answer">
+        <div class="conclusion"><span class="lbl">結論</span>まず個人として「ここまでやった自分ならできる」という自己効力感が生まれるまで努力した上で、他者と働く際は適切な期待値を設定しそれを超える。また相手に正論を押し付けず、経営・現場・相手個人などのステークホルダーの立場を理解した上で、できるだけその3つを繋げるように動く。</div>
+        <div class="detail">
+          <p class="src">関連インタビュー：マーケティングの師から学んだ顧客理解の本質。人を知り、人に寄り添うコンサルタントの道</p>
+          <ul>
+            <li><span class="reason u">1. 自己決定による自己効力感（最終的には組織効力感にまで繋げること）</span>
+              <ul>
+                <li>困難なことも、自分で考え抜いて決めたこと（自己決定）であればやりきれる</li>
+                <li>自己決定に至る過程で自己効力感（自分ならできる）が芽生え、困難に打ち勝つ力に。周りからの期待もプレッシャーでなく後押しの力に変換できる</li>
+                <li>まさに出向の提案から新規事業立ち上げまでの一連のプロセスがそうだった</li>
+                <li>組織として戦う上では、自己効力感を組織単位にする必要がある（自己効力感「自分ならできる」→組織効力感「自分たちならできる」）。これはマネジメントでも重要視している</li>
+              </ul>
+            </li>
+            <li><span class="reason u">2. 適切な期待値を設定して、それを超えること</span>
+              <ul>
+                <li>満足してもらうよう全力を尽くすのは当然として、顧客や周囲の期待値のすり合わせを丁寧に行うことが重要</li>
+                <li>期待値は「上下」だけでなく色んな方向がある（ベクトルに近い）。内容・質で越えられなくても、出すアウトプットの「速さ」や「距離の近さ」で超えるなど、色んなベクトルでの越え方がある</li>
+                <li>そもそも、自分のどんなところに着目して見てもらいたいか？というところから、主体性を持って相手に働きかけができる</li>
+              </ul>
+            </li>
+            <li><span class="reason u">3. 自分だけの視点から見える「正論」を押し付けないこと</span>
+              <ul>
+                <li>大きな取組を動かす上では「3つの鍵穴」を繋げることが重要（<a href="https://sairu.co.jp/news/102894/" target="_blank">画像引用元</a>）
+                  <ul>
+                    <li><span class="pill">第1の鍵穴</span>経営の理：会社として投資するのは妥当か？</li>
+                    <li><span class="pill b">第2の鍵穴</span>現場の利：現場の業務は回り、導入メリットはあるか？</li>
+                    <li><span class="pill c">第3の鍵穴</span>個人の情：起案者個人にとってメリットがあり、リスクはないか？（← ここが見落とされがち）</li>
+                  </ul>
+                </li>
+                <li>要は、会社としてのロジック（正論）を抑えつつ、「現場の感情は今どこに向いているか？別の方向になっていないか？どうすれば一致するか？」を行き来しながらプロジェクトを進める</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+</main>
+
+<button class="toTop" id="toTop">↑</button>
+
+<footer>三井不動産 面接対策ダッシュボード ｜ 元資料の内容を全保持 ｜ 暗記モードで自己チェックにご活用ください</footer>
+
+<script>
+  // tab switching
+  const tabs=document.querySelectorAll('.tab');
+  const secs=document.querySelectorAll('.section');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    secs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('sec-'+t.dataset.sec).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+
+  // accordion
+  document.querySelectorAll('.q-head').forEach(h=>{
+    h.addEventListener('click',()=>{
+      h.parentElement.classList.toggle('open');
+    });
+  });
+
+  // reveal (memorize mode)
+  document.querySelectorAll('.reveal-btn').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      b.closest('.qcard').classList.add('revealed');
+    });
+  });
+
+  // expand all toggle
+  const expBtn=document.getElementById('expandAll');
+  let allOpen=false;
+  expBtn.addEventListener('click',()=>{
+    allOpen=!allOpen;
+    document.querySelectorAll('.section.active .qcard').forEach(c=>{
+      c.classList.toggle('open',allOpen);
+    });
+    expBtn.textContent=allOpen?'すべて閉じる':'すべて開く';
+  });
+
+  // memorize mode
+  const memo=document.getElementById('memoToggle');
+  memo.addEventListener('change',()=>{
+    document.body.classList.toggle('memo',memo.checked);
+    if(memo.checked){
+      // open all cards so the question is visible, hide answers
+      document.querySelectorAll('.qcard').forEach(c=>{c.classList.add('open');c.classList.remove('revealed');});
+      expBtn.textContent='すべて閉じる';allOpen=true;
+    }
+  });
+
+  // back to top
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{
+    toTop.classList.toggle('show',window.scrollY>500);
+  });
+  toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
